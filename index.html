@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101311">
+<title>Remix Studio — Make the next cut yours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Remix Studio"><span class="brand-icon">R</span><span>remix<span class="brand-soft">studio</span></span></a>
+  <div class="project-title"><span class="saved-dot"></span><span id="projectNameLabel">Untitled project</span><span class="save-label">LOCAL PROJECT</span></div>
+  <div class="top-actions"><span class="model-pill"><i></i> STORYBOARD PREVIEW</span><button class="icon-button" id="helpBtn" title="About this prototype" aria-label="About this prototype">?</button></div>
+</header>
+<main>
+  <section class="welcome-row">
+    <div><p class="eyebrow">YOUR CREATOR WORKSPACE <span>✳</span></p><h1>Make the next cut <em>yours.</em></h1><p class="subtitle">Plan a fresh edit from footage you own or have permission to use.</p></div>
+    <button class="new-project" id="newProjectBtn"><span>＋</span> New project</button>
+  </section>
+  <section class="studio-grid">
+    <aside class="left-panel">
+      <div class="panel-heading"><div class="step-label"><span>01</span> SOURCE CLIP</div><button class="subtle-button" id="replaceBtn" hidden>Replace</button></div>
+      <div class="upload-box" id="uploadBox" tabindex="0" role="button" aria-label="Choose a video file">
+        <input id="fileInput" type="file" accept="video/*" hidden>
+        <div class="upload-icon">↑</div><b>Drop your video here</b><span>or <u>browse your device</u></span><small>MP4, MOV, or WebM · processed in this browser</small>
+      </div>
+      <div class="video-card" id="videoCard" hidden>
+        <div class="video-wrap"><video id="sourceVideo" controls playsinline></video><div class="caption-preview" id="captionPreview"></div><div class="video-empty" id="videoEmpty"><span>▶</span><small>YOUR SOURCE PREVIEW</small></div></div>
+        <div class="clip-meta"><span class="file-badge">MP4</span><div class="file-info"><b id="fileName">video.mp4</b><small id="fileMeta">00:00 · local file</small></div><button id="clearFileBtn" class="clear-file" aria-label="Remove video">×</button></div>
+      </div>
+      <label class="rights-check"><input id="rightsCheck" type="checkbox"><span class="checkmark"></span><span>I own this footage or have permission to edit it.</span></label>
+      <div class="notice"><span>ⓘ</span><p>Your video stays on this device in this prototype. It is not uploaded.</p></div>
+      <div class="left-divider"></div>
+      <div class="panel-heading"><div class="step-label"><span>02</span> EDIT BRIEF</div><span class="optional-tag">YOUR DIRECTION</span></div>
+      <label class="input-label" for="editPrompt">What should change?</label>
+      <textarea id="editPrompt" rows="4" placeholder="Example: Replace the slow-motion fall with a playful, cinematic leaf-pile landing. Keep the warm sunset look."></textarea>
+      <div class="prompt-chips"><button class="prompt-chip" data-prompt="Create a playful, energetic version with bright colors and quick cuts.">↗ Make it energetic</button><button class="prompt-chip" data-prompt="Give it a calm, cinematic look with soft light and smooth movement.">☼ Cinematic</button></div>
+      <div class="right-row"><span class="input-label">FORMAT</span><select id="formatSelect" aria-label="Export format"><option value="9:16">Vertical · 9:16</option><option value="1:1">Square · 1:1</option><option value="16:9">Widescreen · 16:9</option></select></div>
+    </aside>
+    <section class="center-panel">
+      <div class="panel-heading preview-heading"><div class="step-label"><span>PREVIEW</span> STORYBOARD</div><div class="preview-actions"><span class="draft-count" id="draftCount">0 DRAFTS</span><button id="downloadBriefBtn" class="download-button" disabled>↓ Edit brief</button></div></div>
+      <div class="preview-canvas" id="previewCanvas">
+        <div class="canvas-topline"><span><i></i> EDIT CONCEPT</span><span id="aspectLabel">9:16</span></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-stack"><div class="stack-card stack-back"></div><div class="stack-card stack-mid"></div><div class="stack-card stack-front"><span>✳</span></div></div>
+          <h2>Your next version<br>starts with an idea.</h2><p>Add an authorized source clip and describe the change you want.</p>
+        </div>
+        <div class="storyboard" id="storyboard" hidden>
+          <div class="concept-art" id="conceptArt"><div class="concept-glow"></div><span class="concept-stamp">SCENE CONCEPT</span><span class="concept-play">▶</span><div class="concept-copy"><small id="sceneTime">SCENE 01 · 00:00</small><b id="sceneTitle">A fresh visual direction</b></div><div class="concept-frame"></div></div>
+          <div class="concept-details"><div><span class="mini-label">YOUR DIRECTION</span><p id="promptSummary"></p></div><div class="concept-chips"><span id="conceptFormat">9:16 VERTICAL</span><span>NEW DRAFT</span></div></div>
+          <div class="draft-note"><span>✳</span><p><b>Storyboard draft created</b><br>This preview shows your edit plan. A video-generation service is needed to render replacement footage.</p></div>
+        </div>
+        <div class="canvas-footer"><span><i></i> <span id="sourceStatus">WAITING FOR SOURCE</span></span><span>LOCAL PREVIEW</span></div>
+      </div>
+      <div class="create-row"><div class="create-copy"><b>Every create makes a new draft.</b><span>Your original clip stays untouched.</span></div><button class="create-button" id="createBtn" disabled><span class="sparkle">✳</span> Create new draft <span class="arrow">↗</span></button></div>
+      <div class="caption-panel">
+        <div class="caption-heading"><div class="step-label"><span>03</span> CAPTION IDEA</div><button class="caption-toggle" id="captionToggle" aria-pressed="false"><span></span> Show in preview</button></div>
+        <div class="caption-tools"><textarea id="captionText" rows="2" placeholder="Write a caption for your new edit…"></textarea><div class="caption-controls"><select id="captionStyle" aria-label="Caption style"><option value="clean">Clean</option><option value="bold">Bold pop</option><option value="highlight">Highlight</option></select><button class="copy-caption" id="copyCaptionBtn">Copy caption</button></div></div>
+        <p class="caption-footnote">Caption preview is an overlay only; it does not alter your source file.</p>
+      </div>
+    </section>
+    <aside class="right-panel">
+      <div class="panel-heading"><div class="step-label"><span>04</span> YOUR VERSIONS</div><button class="history-clear" id="clearHistoryBtn">Clear</button></div>
+      <div class="versions-list" id="versionsList"><div class="history-empty"><span>◷</span><b>No drafts yet</b><small>Your new edit plans will appear here.</small></div></div>
+      <div class="rights-card"><span class="rights-icon">✦</span><div><b>Creator-first edits</b><p>Use footage you made or have permission to remix. A fresh edit plan doesn’t change who owns the source.</p></div></div>
+      <div class="tool-card"><div class="tool-card-top"><span>✳</span><small>COMING NEXT</small></div><b>AI scene generation</b><p>Connect a video model to turn your scene direction into new footage.</p><span class="tool-status">NOT CONNECTED</span></div>
+      <div class="tool-card quiet-card"><div class="tool-card-top"><span>⌁</span><small>EDIT PLAN</small></div><b>Clean overlays</b><p>Plan removal of captions, text, and stickers on clips you’re allowed to edit.</p><span class="tool-status">PLAN ONLY</span></div>
+    </aside>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="helpDialog"><button class="dialog-close" id="closeHelp" aria-label="Close">×</button><span class="dialog-mark">✳</span><h2>About this studio preview</h2><p>This is a front-end prototype. It can preview a local video, save edit-plan drafts, preview captions, and download a text brief. It does not erase text from a video or generate replacement footage yet.</p><p>Only use videos you own or have permission to edit. Your selected video stays in this browser tab and is not sent anywhere.</p><button class="dialog-ok" id="helpOk">Got it</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>
