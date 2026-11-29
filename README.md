@@ -1,29 +1,23 @@
-# Remix Studio
+# Clean Cut
 
-A browser-based video editor prototype for source videos you own or have permission to edit.
+A simple browser-based video exporter for clips you own or have permission to edit.
 
-## Real editing available
+## What it does
 
-- Select a local video and preview it in your browser.
-- Apply four color looks: natural polish, warm cinematic, clean and vivid, and golden hour.
-- Add a photo or video clip you provide as a full-frame replacement visual for a chosen time range.
-- Add a caption overlay and choose a caption style.
-- Export an edited `.webm` video from the browser. The original audio is included when the browser supports it.
-- Choose vertical, square, or widescreen output.
-- Save multiple edit-plan drafts and download a text brief.
+- Loads a local video file for preview.
+- Exports a new video without adding captions, emojis, graphics, or replacement images.
+- Leaves separate subtitle tracks out of the canvas-rendered export.
+- Keeps the original audio when the browser supports audio capture.
+- Processes the video in the browser; the selected file is not uploaded.
 
-The export is rendered locally in the browser; the source clip is not uploaded. For best compatibility, use a recent desktop Chrome or Edge browser. Large videos may take time and memory to render.
+## Important limitation
 
-## Not connected yet
-
-Prompt-based AI video generation and automatic removal of text or stickers baked into frames need a video AI service. This project does not currently generate new AI scenes or erase baked-in text. A replacement scene can be added now by choosing your own photo or clip and setting its start/end time.
+Words, subtitles, emojis, and stickers baked into the picture remain in the exported video. Removing those pixels cleanly requires a dedicated video-restoration model; this app does not claim to do that.
 
 ## Use
 
-1. Open `index.html` in a modern browser.
-2. Choose a video and confirm that you own it or have permission to edit it.
-3. Select a look, optionally add a replacement photo/clip, and set its time range.
-4. Add a caption if you want it burned into the result.
-5. Press **Export video** to download the edited WebM.
+1. Open `index.html` in a recent desktop browser.
+2. Select a video and confirm you own it or have permission to edit it.
+3. Press **Export clean video** to download the new file.
 
-Camera or cloud upload is not used. The selected source and replacement media are processed locally in the browser.
+The output is WebM in browsers that support MediaRecorder WebM export; some browsers may offer MP4. Large clips use browser memory and can take a while to export.
